@@ -1,0 +1,162 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1 class="display-6">
+            <i class="fas fa-search me-2"></i> Search Patients
+        </h1>
+        <p class="lead">Find patient information quickly</p>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('search') }}" class="mb-4">
+            {{ form.hidden_tag() }}
+            
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                        {{ form.query(class="form-control form-control-lg", placeholder="Search patients...") }}
+                    </div>
+                    {% if form.query.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.query.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="col-md-3">
+                    {{ form.search_type(class="form-select form-select-lg") }}
+                    {% if form.search_type.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.search_type.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="col-md-3">
+                    {{ form.submit(class="btn btn-primary btn-lg w-100") }}
+                </div>
+            </div>
+        </form>
+        
+        <div class="search-tips mt-3">
+            <h6><i class="fas fa-lightbulb me-2 text-warning"></i> Search Tips</h6>
+            <ul class="text-muted small">
+                <li>Search by patient name, ID, phone number or email</li>
+                <li>For patient name searches, you can use first name, last name, or full name</li>
+                <li>For phone searches, use the complete number or last digits</li>
+                <li>Search results will display all matching patients</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+{% if results %}
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="fas fa-list me-2"></i> Search Results
+                <span class="badge bg-primary ms-2">{{ results|length }}</span>
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Gender</th>
+                            <th>Contact</th>
+                            <th>Registration Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for patient in results %}
+                        <tr>
+                            <td><small class="text-muted">{{ patient.id[:8] }}...</small></td>
+                            <td class="fw-bold">{{ patient.full_name }}</td>
+                            <td>{{ patient.gender|title }}</td>
+                            <td>{{ patient.phone }}</td>
+                            <td>{{ patient.registration_date }}</td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    <a href="{{ url_for('view_patient', patient_id=patient.id) }}" class="btn btn-sm btn-info">
+                                        <i class="fas fa-eye me-1"></i> View
+                                    </a>
+                                    <a href="{{ url_for('edit_patient', patient_id=patient.id) }}" class="btn btn-sm btn-secondary">
+                                        <i class="fas fa-edit me-1"></i> Edit
+                                    </a>
+                                    <a href="{{ url_for('add_record', patient_id=patient.id) }}" class="btn btn-sm btn-success">
+                                        <i class="fas fa-notes-medical me-1"></i> Add Record
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% elif 'query' in request.form or request.args.get('query') %}
+    <div class="card mb-4">
+        <div class="card-body text-center py-5">
+            <i class="fas fa-search fa-4x mb-3 text-muted"></i>
+            <h5>No patients found matching your search</h5>
+            <p>Try a different search term or search type</p>
+            <a href="{{ url_for('patients_list') }}" class="btn btn-primary mt-2">
+                <i class="fas fa-users me-2"></i> View All Patients
+            </a>
+        </div>
+    </div>
+{% endif %}
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="fas fa-bolt me-2"></i> Quick Actions</h5>
+    </div>
+    <div class="card-body">
+        <div class="row text-center">
+            <div class="col-md-4">
+                <a href="{{ url_for('register_patient') }}" class="text-decoration-none">
+                    <div class="card card-hover p-3 mb-3">
+                        <div><i class="fas fa-user-plus fa-3x text-primary mb-3"></i></div>
+                        <h5>Register Patient</h5>
+                        <p class="text-muted small">Add a new patient to the system</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-md-4">
+                <a href="{{ url_for('patients_list') }}" class="text-decoration-none">
+                    <div class="card card-hover p-3 mb-3">
+                        <div><i class="fas fa-users fa-3x text-info mb-3"></i></div>
+                        <h5>All Patients</h5>
+                        <p class="text-muted small">View the complete patient database</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="col-md-4">
+                <a href="{{ url_for('schedule_appointment') }}" class="text-decoration-none">
+                    <div class="card card-hover p-3 mb-3">
+                        <div><i class="fas fa-calendar-plus fa-3x text-success mb-3"></i></div>
+                        <h5>Schedule Appointment</h5>
+                        <p class="text-muted small">Create a new appointment</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,180 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ url_for('patients_list') }}">Patients</a></li>
+                <li class="breadcrumb-item active">Register New Patient</li>
+            </ol>
+        </nav>
+        <h1 class="display-6">
+            <i class="fas fa-user-plus me-2"></i> Register New Patient
+        </h1>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('register_patient') }}">
+            {{ form.hidden_tag() }}
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="full_name" class="form-label">
+                            <i class="fas fa-user me-2"></i>Full Name *
+                        </label>
+                        {{ form.full_name(class="form-control", placeholder="Enter full name") }}
+                        {% if form.full_name.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.full_name.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label for="gender" class="form-label">
+                            <i class="fas fa-venus-mars me-2"></i>Gender *
+                        </label>
+                        {{ form.gender(class="form-select") }}
+                        {% if form.gender.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.gender.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label for="date_of_birth" class="form-label">
+                            <i class="fas fa-birthday-cake me-2"></i>Date of Birth *
+                        </label>
+                        {{ form.date_of_birth(class="form-control date-picker", placeholder="YYYY-MM-DD") }}
+                        {% if form.date_of_birth.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.date_of_birth.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label for="blood_group" class="form-label">
+                            <i class="fas fa-tint me-2"></i>Blood Group
+                        </label>
+                        {{ form.blood_group(class="form-select") }}
+                        {% if form.blood_group.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.blood_group.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">
+                            <i class="fas fa-phone me-2"></i>Phone Number *
+                        </label>
+                        {{ form.phone(class="form-control", placeholder="Enter phone number") }}
+                        {% if form.phone.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.phone.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="col-md-5">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">
+                            <i class="fas fa-envelope me-2"></i>Email
+                        </label>
+                        {{ form.email(class="form-control", placeholder="Enter email address") }}
+                        {% if form.email.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.email.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="address" class="form-label">
+                    <i class="fas fa-map-marker-alt me-2"></i>Address *
+                </label>
+                {{ form.address(class="form-control", rows=3, placeholder="Enter full address") }}
+                {% if form.address.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.address.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="emergency_contact" class="form-label">
+                            <i class="fas fa-user-shield me-2"></i>Emergency Contact Name *
+                        </label>
+                        {{ form.emergency_contact(class="form-control", placeholder="Enter emergency contact name") }}
+                        {% if form.emergency_contact.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.emergency_contact.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="emergency_phone" class="form-label">
+                            <i class="fas fa-phone-alt me-2"></i>Emergency Contact Phone *
+                        </label>
+                        {{ form.emergency_phone(class="form-control", placeholder="Enter emergency contact phone") }}
+                        {% if form.emergency_phone.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.emergency_phone.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="d-flex justify-content-between">
+                <a href="{{ url_for('patients_list') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i> Back to Patients
+                </a>
+                {{ form.submit(class="btn btn-primary") }}
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

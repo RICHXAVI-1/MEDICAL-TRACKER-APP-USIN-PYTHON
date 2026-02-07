@@ -1,0 +1,10 @@
+[
+  {
+    "id": "876030ee-d1bb-4415-bb9e-b92dfc6c0281",
+    "username": "admin",
+    "email": "admin@adelekemc.edu.ng",
+    "password_hash": "scrypt:32768:8:1$J0uHeBWqgtv38rhE$6fce4c6e489e114ff393d30009cda64dc08d44b853abb3f1b1982bc2153f80c90cf0e67754bdefabc74765f32a1bca9a41279bf9a28a68214cd6389ea77634cb",
+    "full_name": "System Administrator",
+    "role": "admin"
+  }
+]

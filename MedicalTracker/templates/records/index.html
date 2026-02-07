@@ -1,0 +1,75 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1 class="display-6">
+            <i class="fas fa-notes-medical me-2"></i> Medical Records
+        </h1>
+        <p class="lead">Manage patient medical records</p>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0">Select a Patient to View or Add Records</h5>
+    </div>
+    <div class="card-body">
+        <div class="mb-3">
+            <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                <input type="text" id="patient-search" class="form-control" placeholder="Search patients...">
+            </div>
+        </div>
+
+        {% if patients %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Gender</th>
+                            <th>Contact</th>
+                            <th>Records</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for patient in patients %}
+                        <tr class="patient-row" data-name="{{ patient.full_name }}" data-id="{{ patient.id }}" data-phone="{{ patient.phone }}">
+                            <td><small class="text-muted">{{ patient.id[:8] }}...</small></td>
+                            <td>{{ patient.full_name }}</td>
+                            <td>{{ patient.gender|title }}</td>
+                            <td>{{ patient.phone }}</td>
+                            <td>
+                                <span class="badge bg-primary">{{ patient.medical_history|length }}</span>
+                            </td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    <a href="{{ url_for('view_patient', patient_id=patient.id) }}" class="btn btn-sm btn-info">
+                                        <i class="fas fa-eye me-1"></i> View
+                                    </a>
+                                    <a href="{{ url_for('add_record', patient_id=patient.id) }}" class="btn btn-sm btn-success">
+                                        <i class="fas fa-plus me-1"></i> Add Record
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-users fa-4x mb-3 text-muted"></i>
+                <h5>No patients registered yet</h5>
+                <p>Register a patient before adding medical records</p>
+                <a href="{{ url_for('register_patient') }}" class="btn btn-primary mt-2">
+                    <i class="fas fa-user-plus me-2"></i> Register New Patient
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

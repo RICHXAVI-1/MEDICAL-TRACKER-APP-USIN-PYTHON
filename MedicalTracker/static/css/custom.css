@@ -1,0 +1,123 @@
+/* Custom styles for Adeleke Medical Center */
+
+/* Only add minimal custom styles that are not provided by Bootstrap */
+
+/* Fix for footer positioning */
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+.content {
+    flex: 1 0 auto;
+}
+
+.footer {
+    flex-shrink: 0;
+}
+
+/* Card hover effects */
+.card-hover:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+/* Custom badge for patient status */
+.badge-active {
+    background-color: var(--bs-success);
+    color: white;
+}
+
+/* Medical record styles */
+.medical-record {
+    border-left: 4px solid var(--bs-primary);
+    padding-left: 15px;
+    margin-bottom: 20px;
+}
+
+/* Appointment status colors */
+.status-scheduled {
+    color: var(--bs-primary);
+}
+
+.status-completed {
+    color: var(--bs-success);
+}
+
+.status-cancelled {
+    color: var(--bs-danger);
+}
+
+/* Patient info summary */
+.patient-summary {
+    background-color: rgba(var(--bs-primary-rgb), 0.1);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+/* Chart containers */
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+/* Print styles */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    .print-only {
+        display: block !important;
+    }
+    
+    .container {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+/* Stats card */
+.stats-card {
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.stats-card .stats-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.stats-card .stats-number {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.stats-card .stats-title {
+    font-size: 1rem;
+    color: var(--bs-secondary);
+}
+
+/* Search highlight */
+.search-highlight {
+    background-color: rgba(var(--bs-warning-rgb), 0.2);
+    padding: 2px;
+    border-radius: 3px;
+}
+
+/* Prescription styling */
+.prescription {
+    font-family: monospace;
+    white-space: pre-wrap;
+    background-color: rgba(var(--bs-light-rgb), 0.5);
+    padding: 15px;
+    border-radius: 5px;
+}

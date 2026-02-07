@@ -1,0 +1,144 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ url_for('records_list') }}">Medical Records</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('view_patient', patient_id=patient.id) }}">{{ patient.full_name }}</a></li>
+                <li class="breadcrumb-item active">View Record</li>
+            </ol>
+        </nav>
+        <div class="d-flex justify-content-between align-items-center">
+            <h1 class="display-6">
+                <i class="fas fa-clipboard-list me-2"></i> Medical Record
+            </h1>
+            <div>
+                <a href="{{ url_for('view_patient', patient_id=patient.id) }}" class="btn btn-primary">
+                    <i class="fas fa-user me-2"></i> Patient Profile
+                </a>
+                <a href="{{ url_for('add_record', patient_id=patient.id) }}" class="btn btn-success ms-2">
+                    <i class="fas fa-plus-circle me-2"></i> Add New Record
+                </a>
+                <button onclick="window.print()" class="btn btn-secondary ms-2">
+                    <i class="fas fa-print me-2"></i> Print
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Record Details</h5>
+            <span class="badge bg-primary">{{ record.date }}</span>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="fas fa-user me-2"></i> Patient Information</h6>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Name:</strong> {{ patient.full_name }}</p>
+                        <p><strong>ID:</strong> {{ patient.id }}</p>
+                        <p><strong>Gender:</strong> {{ patient.gender|title }}</p>
+                        <p><strong>Contact:</strong> {{ patient.phone }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="fas fa-user-md me-2"></i> Medical Staff</h6>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Doctor:</strong> {{ record.doctor }}</p>
+                        <p><strong>Date:</strong> {{ record.date }}</p>
+                        {% if record.follow_up_date %}
+                            <p><strong>Follow-up Date:</strong> {{ record.follow_up_date }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="fas fa-thermometer me-2"></i> Symptoms</h6>
+                    </div>
+                    <div class="card-body">
+                        <p>{{ record.symptoms }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="fas fa-stethoscope me-2"></i> Diagnosis</h6>
+                    </div>
+                    <div class="card-body">
+                        <p>{{ record.diagnosis }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="fas fa-procedures me-2"></i> Treatment</h6>
+                    </div>
+                    <div class="card-body">
+                        <p>{{ record.treatment }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="fas fa-prescription me-2"></i> Prescription</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="prescription">{{ record.prescription }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        {% if record.notes %}
+        <div class="card mb-3">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fas fa-sticky-note me-2"></i> Additional Notes</h6>
+            </div>
+            <div class="card-body">
+                <p>{{ record.notes }}</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="d-flex justify-content-between no-print">
+    <a href="{{ url_for('view_patient', patient_id=patient.id) }}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-2"></i> Back to Patient
+    </a>
+    
+    {% if record.follow_up_date %}
+    <a href="{{ url_for('schedule_appointment') }}?patient_id={{ patient.id }}" class="btn btn-primary">
+        <i class="fas fa-calendar-plus me-2"></i> Schedule Follow-up
+    </a>
+    {% endif %}
+</div>
+
+{% endblock %}
